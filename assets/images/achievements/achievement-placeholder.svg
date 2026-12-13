@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" fill="none">
+  <defs>
+    <linearGradient id="achBg" x1="0" y1="0" x2="800" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0814"/>
+      <stop offset="100%" stop-color="#1d0f36"/>
+    </linearGradient>
+    <linearGradient id="medal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#6b21a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="460" fill="url(#achBg)"/>
+  <circle cx="400" cy="195" r="88" fill="#140c24" stroke="url(#medal)" stroke-width="3"/>
+  <path d="M400 135 L418 172 L458 178 L429 206 L436 246 L400 227 L364 246 L371 206 L342 178 L382 172 Z" fill="url(#medal)" fill-opacity="0.85"/>
+  <text x="400" y="346" text-anchor="middle" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">ACHIEVEMENT IMAGE PLACEHOLDER</text>
+  <text x="400" y="382" text-anchor="middle" fill="#a78bfa" font-family="Segoe UI, Arial, sans-serif" font-size="13" letter-spacing="1.5">REPLACE WITH CERTIFICATE, AWARD, OR MILESTONE VISUAL</text>
+</svg>

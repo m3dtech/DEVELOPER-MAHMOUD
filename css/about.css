@@ -1,0 +1,158 @@
+/* ==========================================================================
+   ABOUT ME SECTION — DEVELOPER MAHMOUD
+   ========================================================================== */
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+/* === Left Visual Frame === */
+.about-frame {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem;
+  border-radius: var(--radius-xl);
+}
+
+.about-frame__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.about-frame__badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-accent-secondary);
+  letter-spacing: 0.08em;
+}
+
+.about-frame__dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.about-frame__dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(192, 132, 252, 0.45);
+}
+
+.about-frame__image-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1.02;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  background: #090612;
+}
+
+.about-frame__image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 24%, rgba(168, 85, 247, 0.12), transparent 68%);
+  box-shadow: inset 0 0 24px rgba(168, 85, 247, 0.22);
+}
+
+.about-frame__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  transition: transform var(--transition-slow);
+}
+
+.about-frame:hover .about-frame__image-wrap img {
+  transform: scale(1.03);
+}
+
+.about-frame__caption {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.about-frame__caption strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  color: var(--color-text-primary);
+}
+
+.about-frame__caption span {
+  font-size: var(--fs-xs);
+  color: var(--color-accent-secondary);
+  font-family: var(--font-mono);
+}
+
+/* === Right Bio & Highlighted Disciplines === */
+.about__card {
+  height: 100%;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about__text {
+  font-size: var(--fs-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.about__text strong {
+  color: var(--color-text-primary);
+}
+
+.about__subheading {
+  font-size: var(--fs-md);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-primary);
+}
+
+.about__highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: var(--space-6);
+}
+
+.about__highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid var(--color-border-subtle);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.about__highlight-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-hover);
+  background: rgba(168, 85, 247, 0.16);
+}
+
+.about__highlight-icon {
+  color: var(--color-accent-secondary);
+  font-size: 0.78rem;
+}
+
+.about__cta {
+  margin-top: auto;
+}

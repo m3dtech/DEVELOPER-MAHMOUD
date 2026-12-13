@@ -1,0 +1,248 @@
+/* ==========================================================================
+   NAVIGATION BAR & MOBILE DRAWER — DEVELOPER MAHMOUD
+   ========================================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--navbar-height);
+  z-index: var(--z-navbar);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    backdrop-filter var(--transition-base);
+}
+
+/* Transformed to Glassmorphism on scroll */
+.navbar.is-scrolled {
+  background: var(--color-surface-glass);
+  border-bottom-color: var(--color-border-subtle);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .navbar.is-scrolled {
+  box-shadow: 0 10px 32px rgba(45, 20, 90, 0.08);
+}
+
+.navbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* === Desktop Navigation Links === */
+.navbar__nav {
+  display: flex;
+  align-items: center;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-pill);
+  background: rgba(168, 85, 247, 0.06);
+  border: 1px solid rgba(168, 85, 247, 0.14);
+}
+
+.navbar__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.navbar__link:hover {
+  color: var(--color-text-primary);
+  background: rgba(168, 85, 247, 0.12);
+}
+
+.navbar__link.is-active {
+  color: var(--color-text-on-accent);
+  background: var(--gradient-accent);
+  box-shadow: var(--shadow-neon-sm);
+}
+
+/* === Right Controls (Language Toggle + Theme Toggle + Hamburger) === */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lang-toggle {
+  height: 40px;
+  padding-inline: 0.85rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.lang-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-border-hover);
+  background: rgba(168, 85, 247, 0.2);
+  box-shadow: var(--shadow-neon-sm);
+}
+
+.lang-toggle svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-accent-secondary);
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-accent-secondary);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  transform: rotate(12deg) scale(1.05);
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-neon-sm);
+}
+
+.theme-toggle__icon {
+  width: 19px;
+  height: 19px;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+/* Dark theme shows Sun icon (switch to Light); Light theme shows Moon icon (switch to Dark) */
+[data-theme="dark"] .theme-toggle__icon--moon,
+[data-theme="light"] .theme-toggle__icon--sun {
+  display: none;
+}
+
+/* === Hamburger Button (Mobile) === */
+.navbar__hamburger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid var(--color-border-subtle);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.navbar__hamburger-line {
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-text-primary);
+  transition: transform var(--transition-base), opacity var(--transition-fast);
+}
+
+.navbar__hamburger[aria-expanded="true"] .navbar__hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar__hamburger[aria-expanded="true"] .navbar__hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__hamburger[aria-expanded="true"] .navbar__hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* === Mobile Drawer === */
+.mobile-drawer {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  z-index: var(--z-drawer);
+  padding: 1rem var(--container-padding) 1.5rem;
+  background: var(--color-surface-glass-strong);
+  border-bottom: 1px solid var(--color-border-subtle);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base),
+    visibility var(--transition-base);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobile-drawer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mobile-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: rgba(168, 85, 247, 0.05);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.mobile-drawer__link:hover,
+.mobile-drawer__link.is-active {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-hover);
+  background: rgba(168, 85, 247, 0.16);
+}

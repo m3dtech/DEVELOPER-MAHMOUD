@@ -1,0 +1,104 @@
+/* ==========================================================================
+   CONTACT & SOCIAL MEDIA SECTION — DIRECT LINKS (NO FORM)
+   ========================================================================== */
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.social-card {
+  grid-column: span 2;
+  height: 100%;
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.3rem;
+  text-decoration: none;
+}
+
+/* Hide any empty/unconfigured contact cards automatically */
+.social-card[href=""],
+.social-card[href="#"] {
+  display: none;
+}
+
+/* Balance 5-card row (3 cards on top + 2 wider cards below) seamlessly on desktop */
+@media (min-width: 1025px) {
+  .social-card:nth-child(4):nth-last-child(2),
+  .social-card:nth-child(5):last-child {
+    grid-column: span 3;
+  }
+}
+
+.social-card:hover {
+  transform: translateY(-5px);
+}
+
+.social-card__icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(168, 85, 247, 0.14);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-accent-secondary);
+  transition: transform var(--transition-base), background var(--transition-base), box-shadow var(--transition-base), color var(--transition-base);
+}
+
+.social-card:hover .social-card__icon {
+  transform: scale(1.08);
+  background: var(--gradient-accent);
+  color: #ffffff;
+  box-shadow: var(--shadow-neon-sm);
+}
+
+.social-card__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.social-card__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.social-card__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  color: var(--color-text-primary);
+}
+
+.social-card__handle {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.social-card__arrow {
+  font-size: 1.1rem;
+  color: var(--color-accent-secondary);
+  transition: transform var(--transition-fast);
+}
+
+.social-card:hover .social-card__arrow {
+  transform: translate(3px, -3px);
+}
+
+[dir="rtl"] .social-card__arrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .social-card:hover .social-card__arrow {
+  transform: scaleX(-1) translate(3px, -3px);
+}

@@ -1,0 +1,251 @@
+/* ==========================================================================
+   FIRST-VISIT CINEMATIC 3D INTRO OVERLAY — DEVELOPER MAHMOUD (DM)
+   ========================================================================== */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  padding: var(--container-padding);
+  background: radial-gradient(circle at 50% 45%, #160a2c 0%, #06050c 62%, #030207 100%);
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 550ms var(--ease-out-expo),
+    transform 600ms var(--ease-out-expo),
+    visibility 550ms ease;
+}
+
+.intro-overlay[hidden] {
+  display: none;
+}
+
+.intro-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Perspective Cyber Floor Inside Intro */
+.intro-overlay__grid {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    linear-gradient(to right, rgba(168, 85, 247, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(650px) rotateX(62deg) translateY(18%);
+  mask-image: radial-gradient(ellipse 65% 55% at 50% 50%, #000 10%, transparent 80%);
+  animation: introGridDrift 3.5s linear infinite;
+  pointer-events: none;
+}
+
+.intro-overlay__glow {
+  position: absolute;
+  width: min(72vw, 560px);
+  height: min(72vw, 560px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.36) 0%, rgba(107, 33, 168, 0.12) 50%, transparent 72%);
+  filter: blur(48px);
+  animation: introPulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.intro-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.35rem;
+  max-width: 520px;
+  width: 100%;
+}
+
+/* 3D Rotating Wireframe Cube Framing DM Emblem */
+.intro-cube-scene {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  perspective: 800px;
+  display: grid;
+  place-items: center;
+}
+
+.intro-cube {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  transform-style: preserve-3d;
+  animation: introCubeSpin 2.6s var(--ease-out-expo) forwards;
+}
+
+.intro-cube__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  border: 1.5px solid rgba(192, 132, 252, 0.65);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(88, 28, 135, 0.08));
+  box-shadow: inset 0 0 18px rgba(168, 85, 247, 0.25), 0 0 24px rgba(168, 85, 247, 0.28);
+}
+
+.intro-cube__face--front  { transform: translateZ(37px); }
+.intro-cube__face--back   { transform: rotateY(180deg) translateZ(37px); }
+.intro-cube__face--right  { transform: rotateY(90deg) translateZ(37px); }
+.intro-cube__face--left   { transform: rotateY(-90deg) translateZ(37px); }
+.intro-cube__face--top    { transform: rotateX(90deg) translateZ(37px); }
+.intro-cube__face--bottom { transform: rotateX(-90deg) translateZ(37px); }
+
+.intro-emblem {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(192, 132, 252, 0.9), 0 0 48px rgba(147, 51, 234, 0.7);
+  animation: introEmblemPop 750ms var(--ease-out-expo) 160ms both;
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.1rem + 1.4vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ffffff 15%, #e9d5ff 55%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: introTextUp 700ms var(--ease-out-expo) 280ms both;
+}
+
+[dir="rtl"] .intro-title {
+  letter-spacing: 0.04em;
+}
+
+.intro-subtitle {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+  animation: introTextUp 700ms var(--ease-out-expo) 420ms both;
+}
+
+[dir="rtl"] .intro-subtitle {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+
+/* Energy Progress Track */
+.intro-progress {
+  width: min(260px, 75vw);
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  animation: introTextUp 600ms var(--ease-out-expo) 450ms both;
+}
+
+.intro-progress__fill {
+  width: 0%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #7e22ce, #c084fc, #ffffff);
+  box-shadow: 0 0 16px rgba(192, 132, 252, 0.9);
+  animation: introFillBar 1.85s cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
+}
+
+.intro-skip {
+  margin-top: 0.35rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(192, 132, 252, 0.38);
+  color: #e9d5ff;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  animation: introTextUp 600ms var(--ease-out-expo) 520ms both;
+}
+
+.intro-skip:hover {
+  background: rgba(168, 85, 247, 0.28);
+  border-color: #c084fc;
+  transform: translateY(-2px);
+}
+
+@keyframes introGridDrift {
+  from { background-position: 0 0; }
+  to { background-position: 0 56px; }
+}
+
+@keyframes introPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.72; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes introCubeSpin {
+  0% {
+    transform: rotateX(-25deg) rotateY(0deg) scale(0.65);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(22deg) rotateY(315deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes introEmblemPop {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introTextUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introFillBar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-cube,
+  .intro-overlay__grid,
+  .intro-overlay__glow {
+    animation: none !important;
+  }
+
+  .intro-progress__fill {
+    width: 100%;
+    animation: none !important;
+  }
+}

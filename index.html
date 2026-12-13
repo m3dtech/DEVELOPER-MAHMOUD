@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- === SEO Meta Tags === -->
+  <title>DEVELOPER MAHMOUD | Full Stack Software Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Mahmoud (DEVELOPER MAHMOUD — DM) — Full Stack Software Developer building Unity games, websites, Android apps, and UI/UX designs."
+  />
+  <meta
+    name="keywords"
+    content="Developer Mahmoud, Full Stack Software Developer, Unity Game Developer, Web Developer, Android Developer, UI/UX Designer"
+  />
+  <meta name="author" content="Mahmoud — DEVELOPER MAHMOUD" />
+  <meta name="theme-color" content="#06060b" />
+
+  <!-- === Open Graph Meta Tags === -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DEVELOPER MAHMOUD | Full Stack Software Developer" />
+  <meta
+    property="og:description"
+    content="Full Stack Software Developer &amp; Final-Year Information Systems Student building Unity games, websites, Android apps, and UI/UX designs."
+  />
+  <meta property="og:image" content="assets/images/profile/MyPhoto.png" />
+
+  <!-- === Favicon (DM Logo) === -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- === Typography (Syne + Space Grotesk EN | IBM Plex Sans Arabic AR) === -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- === Modular Stylesheets (Relative paths for GitHub Pages compatibility) === -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/intro.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/skills.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+  <link rel="stylesheet" href="css/achievements.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a class="skip-link" href="#home">Skip to main content</a>
+
+  <!-- First-Visit Cinematic 3D Intro Overlay (Shown on first visit or ?intro=1) -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Developer Mahmoud Intro" hidden>
+    <div class="intro-overlay__grid" aria-hidden="true"></div>
+    <div class="intro-overlay__glow" aria-hidden="true"></div>
+    <div class="intro-stage">
+      <div class="intro-cube-scene" aria-hidden="true">
+        <div class="intro-cube">
+          <div class="intro-cube__face intro-cube__face--front"></div>
+          <div class="intro-cube__face intro-cube__face--back"></div>
+          <div class="intro-cube__face intro-cube__face--right"></div>
+          <div class="intro-cube__face intro-cube__face--left"></div>
+          <div class="intro-cube__face intro-cube__face--top"></div>
+          <div class="intro-cube__face intro-cube__face--bottom"></div>
+        </div>
+        <span class="intro-emblem">DM</span>
+      </div>
+
+      <p class="intro-title">DEVELOPER MAHMOUD</p>
+      <p class="intro-subtitle" data-i18n="introSubtitle">Initializing Portfolio Experience // 3D UI</p>
+
+      <div class="intro-progress" aria-hidden="true">
+        <div class="intro-progress__fill"></div>
+      </div>
+
+      <button type="button" class="intro-skip" id="intro-skip-btn" data-i18n="introSkip">Skip Intro</button>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Futuristic Ambient Background & Lightweight Canvas Particles -->
+  <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-ambient__grid"></div>
+    <div class="bg-ambient__orb bg-ambient__orb--one"></div>
+    <div class="bg-ambient__orb bg-ambient__orb--two"></div>
+  </div>
+
+  <!-- Custom Desktop Pointer Cursor -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <div class="custom-cursor__ring" id="cursor-ring"></div>
+    <div class="custom-cursor__dot" id="cursor-dot"></div>
+  </div>
+
+  <!-- ======================================================================
+       NAVIGATION BAR
+       HINT: To add or rename navigation links, edit the <li> items inside
+       #navbar-links and match their href="#section-id" to the section IDs below.
+       ====================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#home" class="dm-logo" aria-label="DEVELOPER MAHMOUD Home">
+        <span class="dm-logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M5 10h9.5c5.8 0 9.8 4.2 9.8 14s-4 14-9.8 14H5V10zm5 4.8v18.4h4.2c3.2 0 5-2.6 5-9.2s-1.8-9.2-5-9.2H10z" fill="#ffffff"/>
+            <path d="M25.5 38V10h5.4l4.5 12.2L39.9 10H45v28h-4.7V20.5l-3.8 10.2h-2.5l-3.8-10.2V38h-4.7z" fill="#c084fc"/>
+          </svg>
+        </span>
+        <span class="dm-logo__text">
+          <span class="dm-logo__brand">DEVELOPER MAHMOUD</span>
+          <span class="dm-logo__sub" data-i18n="brandSub">SOFTWARE &amp; GAME DEV</span>
+        </span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Primary Navigation">
+        <ul class="navbar__links" id="navbar-links">
+          <!-- HINT: Copy an <li> item to add another section link. -->
+          <li><a class="navbar__link is-active" href="#home" data-section="home" data-i18n="navHome">Home</a></li>
+          <li><a class="navbar__link" href="#about" data-section="about" data-i18n="navAbout">About</a></li>
+          <li><a class="navbar__link" href="#skills" data-section="skills" data-i18n="navSkills">Skills</a></li>
+          <li><a class="navbar__link" href="#projects" data-section="projects" data-i18n="navProjects">Projects</a></li>
+          <li><a class="navbar__link" href="#achievements" data-section="achievements" data-i18n="navAchievements">Achievements</a></li>
+          <li><a class="navbar__link" href="#contact" data-section="contact" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar__actions">
+        <!-- Bilingual Language Selector (English / العربية) -->
+        <button
+          type="button"
+          class="lang-toggle js-lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch language between English and Arabic"
+          aria-pressed="false"
+          title="Switch to Arabic"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span class="lang-toggle__label">العربية</span>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark and light theme"
+          aria-pressed="false"
+          title="Switch Theme"
+        >
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          class="navbar__hamburger"
+          id="mobile-menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <ul class="mobile-drawer__links">
+        <li><a class="mobile-drawer__link is-active" href="#home" data-section="home" data-i18n="navHome">Home</a></li>
+        <li><a class="mobile-drawer__link" href="#about" data-section="about" data-i18n="navAbout">About</a></li>
+        <li><a class="mobile-drawer__link" href="#skills" data-section="skills" data-i18n="navSkills">Skills</a></li>
+        <li><a class="mobile-drawer__link" href="#projects" data-section="projects" data-i18n="navProjects">Projects</a></li>
+        <li><a class="mobile-drawer__link" href="#achievements" data-section="achievements" data-i18n="navAchievements">Achievements</a></li>
+        <li><a class="mobile-drawer__link" href="#contact" data-section="contact" data-i18n="navContact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero section" id="home" aria-labelledby="hero-name">
+      <div class="container hero__grid">
+        <!-- Hero Text Column -->
+        <div class="hero__content">
+          <div class="hero__badge reveal-hero">
+            <span class="hero__badge-pulse" aria-hidden="true"></span>
+            <span data-i18n="heroStatus">Freelance Developer | Final-Year Information Systems Student</span>
+          </div>
+
+          <p class="hero__greeting reveal-hero" data-i18n="heroGreeting">Hello, I'm</p>
+          <h1 class="hero__name reveal-hero" id="hero-name" data-i18n="heroName">MAHMOUD</h1>
+          <h2 class="hero__title reveal-hero" data-i18n="heroTitle">Full Stack Software Developer</h2>
+
+          <!-- HINT: Customize this intro paragraph with your preferred summary. -->
+          <p class="hero__description reveal-hero" data-i18n="heroDesc">
+            A freelance software developer and final-year Information Systems student focused on building practical digital products across Unity game development, web applications, Android apps, and UI/UX design.
+          </p>
+
+          <div class="hero__cta-group reveal-hero">
+            <a href="#projects" class="btn btn--primary magnetic-btn">
+              <span data-i18n="heroCtaProjects">Explore My Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <a href="#contact" class="btn btn--secondary magnetic-btn">
+              <span data-i18n="heroCtaContact">Contact Me</span>
+            </a>
+          </div>
+
+          <!-- Core Focus Tags (No unverified metrics or fake stats) -->
+          <div class="hero__focus-pills reveal-hero" aria-label="Core Focus Areas">
+            <span class="hero__focus-pill" data-i18n="heroPill1">Unity &amp; C#</span>
+            <span class="hero__focus-pill" data-i18n="heroPill2">Web Development</span>
+            <span class="hero__focus-pill" data-i18n="heroPill3">Android Apps</span>
+            <span class="hero__focus-pill" data-i18n="heroPill4">UI/UX Design</span>
+          </div>
+        </div>
+
+        <!-- Hero 3D Portrait Visual Column -->
+        <div class="hero__visual reveal-hero">
+          <div class="hero-stage tilt-card" data-tilt-max="10">
+            <div class="hero-stage__glow" aria-hidden="true"></div>
+            <div class="hero-stage__ring hero-stage__ring--outer" aria-hidden="true"></div>
+            <div class="hero-stage__ring hero-stage__ring--inner" aria-hidden="true"></div>
+
+            <!-- 3D Floating Accent Chips -->
+            <div class="hero-float hero-float--top glass-card float-slow" aria-hidden="true">
+              <span class="hero-float__dot"></span>
+              <span>Unity &amp; C#</span>
+            </div>
+
+            <div class="hero-float hero-float--bottom glass-card float-delayed" aria-hidden="true">
+              <span class="hero-float__dot"></span>
+              <span>Web • Android • UI/UX</span>
+            </div>
+
+            <div class="hero-portrait glass-card">
+              <!-- HINT: Change this image src path to replace your hero portrait picture (currently assets/images/profile/MyPhoto.png). -->
+              <div class="hero-portrait__media">
+                <img
+                  src="assets/images/profile/MyPhoto.png"
+                  alt="Mahmoud — Software Developer Portrait"
+                  class="hero-portrait__img"
+                />
+              </div>
+              <div class="hero-portrait__hud" aria-hidden="true">
+                <span>ID // DM-01</span>
+                <span data-i18n="heroHudStatus">STATUS // OPEN TO WORK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a href="#about" class="hero__scroll-indicator" aria-label="Scroll down to About section">
+        <span class="hero__scroll-mouse" aria-hidden="true">
+          <span class="hero__scroll-wheel"></span>
+        </span>
+        <span class="hero__scroll-text" data-i18n="heroScroll">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT ME SECTION
+         ==================================================================== -->
+    <section class="about section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">
+            <span class="section-eyebrow__dot" aria-hidden="true"></span>
+            <span data-i18n="aboutEyebrow">About Me</span>
+          </span>
+          <h2 class="section-title" id="about-heading" data-i18n="aboutHeading">Building Complete Digital Products Through Practical Experience</h2>
+          <p class="section-subtitle" data-i18n="aboutSubtitle">
+            Combining software engineering, game development, and interface design to turn ideas into working, user-focused applications.
+          </p>
+        </div>
+
+        <div class="about__grid">
+          <!-- About Visual / Profile Card -->
+          <div class="about__visual reveal">
+            <div class="about-frame glass-card tilt-card" data-tilt-max="8">
+              <div class="about-frame__header">
+                <span class="about-frame__badge">DM // PROFILE</span>
+                <span class="about-frame__dots" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+              </div>
+              <div class="about-frame__image-wrap">
+                <!-- HINT: Change this image path to update your profile image in the About section. -->
+                <img
+                  src="assets/images/profile/MyPhoto.png"
+                  alt="Mahmoud — DEVELOPER MAHMOUD Portrait"
+                  loading="lazy"
+                />
+              </div>
+              <div class="about-frame__caption">
+                <strong>Mahmoud</strong>
+                <span data-i18n="aboutFrameRole">Freelance Developer • Information Systems</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- About Description, Focus Areas & Practical Experience -->
+          <div class="about__content reveal">
+            <div class="about__card glass-card">
+              <!-- HINT: Edit these paragraphs anytime to refine your personal bio. -->
+              <p class="about__text" data-i18n="aboutPara1">
+                I am Mahmoud, a Freelance Software Developer and a final-year Information Systems student expected to graduate within a year. I built my practical experience through self-learning, online courses, and developing complete personal projects from start to finish.
+              </p>
+              <p class="about__text" data-i18n="aboutPara2">
+                Working independently across programming, development, and design has strengthened my problem-solving abilities and commitment to delivering clean, reliable solutions. I learn new technologies quickly and aim to grow into a professional developer building impactful software with strong engineering teams.
+              </p>
+
+              <h3 class="about__subheading" data-i18n="aboutFocusHeading">Core Areas of Focus</h3>
+              <ul class="about__highlights">
+                <li class="about__highlight-item">
+                  <span class="about__highlight-icon" aria-hidden="true">◆</span>
+                  <span data-i18n="aboutFocus1">Unity Game Development</span>
+                </li>
+                <li class="about__highlight-item">
+                  <span class="about__highlight-icon" aria-hidden="true">◆</span>
+                  <span data-i18n="aboutFocus2">Web Development</span>
+                </li>
+                <li class="about__highlight-item">
+                  <span class="about__highlight-icon" aria-hidden="true">◆</span>
+                  <span data-i18n="aboutFocus3">Android App Development</span>
+                </li>
+                <li class="about__highlight-item">
+                  <span class="about__highlight-icon" aria-hidden="true">◆</span>
+                  <span data-i18n="aboutFocus4">UI/UX Design</span>
+                </li>
+              </ul>
+
+              <h3 class="about__subheading" data-i18n="aboutJourneyHeading">Practical Experience</h3>
+              <ul class="about__highlights">
+                <li class="about__highlight-item">
+                  <span class="about__highlight-icon" aria-hidden="true">▸</span>
+                  <span data-i18n="aboutJourney1">Freelance Development</span>
+                </li>
+                <li class="about__highlight-item">
+                  <span class="about__highlight-icon" aria-hidden="true">▸</span>
+                  <span data-i18n="aboutJourney2">Personal Projects</span>
+                </li>
+                <li class="about__highlight-item">
+                  <span class="about__highlight-icon" aria-hidden="true">▸</span>
+                  <span data-i18n="aboutJourney3">Self-Learning &amp; Online Courses</span>
+                </li>
+                <li class="about__highlight-item">
+                  <span class="about__highlight-icon" aria-hidden="true">▸</span>
+                  <span data-i18n="aboutJourney4">Hands-on System Building</span>
+                </li>
+              </ul>
+
+              <div class="about__cta">
+                <a href="#projects" class="btn btn--primary magnetic-btn">
+                  <span data-i18n="aboutCta">View My Projects</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SKILLS SECTION
+         NOTE: No percentages or fake ratings per requirements.
+         HINT: To add or remove a skill inside any category, simply copy or
+         delete an <li class="skill-chip"> element inside that card's <ul>.
+         ==================================================================== -->
+    <section class="skills section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow">
+            <span class="section-eyebrow__dot" aria-hidden="true"></span>
+            <span data-i18n="skillsEyebrow">Technical Capabilities</span>
+          </span>
+          <h2 class="section-title" id="skills-heading" data-i18n="skillsHeading">Skills &amp; Technical Background</h2>
+          <p class="section-subtitle" data-i18n="skillsSubtitle">
+            Practical capabilities across software development, design, and additional technical tooling—presented transparently without artificial ratings.
+          </p>
+        </div>
+
+        <div class="skills__grid">
+          <!-- Category 1: Game Development -->
+          <article class="skill-card glass-card reveal">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="12" x2="10" y2="12"></line>
+                  <line x1="8" y1="10" x2="8" y2="14"></line>
+                  <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                  <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                  <rect x="2" y="6" width="20" height="12" rx="6"></rect>
+                </svg>
+              </div>
+              <h3 class="skill-card__title" data-i18n="skillGameTitle">Game Development</h3>
+            </div>
+            <p class="skill-card__desc" data-i18n="skillGameDesc">
+              Developing interactive gameplay mechanics, player systems, and online game foundations in Unity.
+            </p>
+            <ul class="skill-card__list">
+              <!-- HINT: Copy a <li class="skill-chip"> to add a new skill here. -->
+              <li class="skill-chip">Unity</li>
+              <li class="skill-chip">C#</li>
+              <li class="skill-chip">Game Development</li>
+            </ul>
+          </article>
+
+          <!-- Category 2: Web Development -->
+          <article class="skill-card glass-card reveal">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="skill-card__title" data-i18n="skillWebTitle">Web Development</h3>
+            </div>
+            <p class="skill-card__desc" data-i18n="skillWebDesc">
+              Building responsive, semantic, and interactive websites tailored for clarity and modern user experience.
+            </p>
+            <ul class="skill-card__list">
+              <li class="skill-chip">HTML5</li>
+              <li class="skill-chip">CSS3</li>
+              <li class="skill-chip">JavaScript</li>
+              <li class="skill-chip">Website Development</li>
+            </ul>
+          </article>
+
+          <!-- Category 3: Android Development -->
+          <article class="skill-card glass-card reveal">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <h3 class="skill-card__title" data-i18n="skillAndroidTitle">Android Development</h3>
+            </div>
+            <p class="skill-card__desc" data-i18n="skillAndroidDesc">
+              Creating structured Android mobile applications using native tools and clean interface workflows.
+            </p>
+            <ul class="skill-card__list">
+              <li class="skill-chip">Java</li>
+              <li class="skill-chip">Android Studio</li>
+              <li class="skill-chip">Android Application Development</li>
+            </ul>
+          </article>
+
+          <!-- Category 4: UI/UX Design -->
+          <article class="skill-card glass-card reveal">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </div>
+              <h3 class="skill-card__title" data-i18n="skillUiuxTitle">UI/UX Design</h3>
+            </div>
+            <p class="skill-card__desc" data-i18n="skillUiuxDesc">
+              Designing clean visual layouts, intuitive navigation flows, and engaging user-centered interfaces.
+            </p>
+            <ul class="skill-card__list">
+              <li class="skill-chip">UI Design</li>
+              <li class="skill-chip">UX Design</li>
+              <li class="skill-chip">User Interface Design</li>
+              <li class="skill-chip">User Experience Design</li>
+            </ul>
+          </article>
+
+          <!-- Category 5: Additional Technical Skills (Separated cleanly from core software development) -->
+          <article class="skill-card skill-card--additional glass-card reveal">
+            <div class="skill-card__additional-main">
+              <div class="skill-card__header">
+                <div class="skill-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="skill-card__badge" data-i18n="skillAdditionalBadge">Additional Technical Experience</span>
+                  <h3 class="skill-card__title" data-i18n="skillAdditionalTitle">Additional Technical Skills</h3>
+                </div>
+              </div>
+              <p class="skill-card__desc" data-i18n="skillAdditionalDesc">
+                Hands-on technical experience outside software engineering, including CNC manufacturing tools, basic 3D work in Blender, and office productivity software.
+              </p>
+            </div>
+            <ul class="skill-card__list">
+              <li class="skill-chip">CNC Machine Operation</li>
+              <li class="skill-chip">ART CAM</li>
+              <li class="skill-chip" data-i18n="skillBlender">Blender (Basic)</li>
+              <li class="skill-chip" data-i18n="skillOffice">Microsoft Office (Word / Excel / PowerPoint)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROJECTS SECTION (REUSABLE CARD SYSTEM + FILTERS + DETAILS MODAL)
+         ==================================================================== -->
+    <section class="projects section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow">
+            <span class="section-eyebrow__dot" aria-hidden="true"></span>
+            <span data-i18n="projectsEyebrow">Portfolio Showcase</span>
+          </span>
+          <h2 class="section-title" id="projects-heading" data-i18n="projectsHeading">Featured &amp; Selected Projects</h2>
+          <p class="section-subtitle" data-i18n="projectsSubtitle">
+            Real projects built across Unity game development and web engineering. Click any card to inspect its overview, technologies, status, and live link.
+          </p>
+        </div>
+
+        <!-- Project Category Filters -->
+        <div class="project-filters reveal" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="unity" role="tab" aria-selected="false" data-i18n="filterUnity">Unity Games</button>
+          <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false" data-i18n="filterWeb">Web Development</button>
+          <button type="button" class="filter-btn" data-filter="android" role="tab" aria-selected="false" data-i18n="filterAndroid">Android Apps</button>
+          <button type="button" class="filter-btn" data-filter="uiux" role="tab" aria-selected="false" data-i18n="filterUiux">UI/UX Designs</button>
+        </div>
+
+        <!-- Projects Grid (Automatically adapts to any number of cards) -->
+        <div class="projects__grid" id="projects-grid">
+
+          <!-- ================================================================
+               HINT: HOW TO ADD A NEW PROJECT CARD
+               1. Copy an entire <article class="project-card ...">...</article> block.
+               2. Paste it right after the previous </article> card inside #projects-grid.
+               3. Change data-category to one of: "unity", "web", "android", or "uiux".
+               4. (Optional) Keep "project-card--featured" only on your main highlight project.
+               5. Update the Category Badge, Cover Image, Title, Short Description,
+                  Technology Badges, GitHub/Live Demo links, and the Modal Details block.
+               The responsive grid & modal will update automatically with zero CSS changes!
+               ================================================================ -->
+
+          <!-- PROJECT 1 (FEATURED — SAQR FPS) -->
+          <article class="project-card project-card--featured glass-card reveal" data-category="unity">
+            <div class="project-card__media">
+              <!-- HINT: Change the Category Badge label below to match data-category. -->
+              <span class="project-card__category" data-i18n="p1Cat">Unity Games</span>
+              <span class="project-card__featured-tag" data-i18n="p1Featured">Featured • In Development</span>
+
+              <!-- SAQR FPS Cover Image -->
+              <img
+                src="assets/images/projects/SAQR_FPS.jpg"
+                alt="SAQR FPS — Unity Online Multiplayer FPS Project Cover"
+                class="project-card__img"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="project-card__body">
+              <!-- HINT: Change the project title here. -->
+              <h3 class="project-card__title" data-i18n="p1Title">SAQR FPS</h3>
+
+              <!-- HINT: Edit the short project description shown on the card. -->
+              <p class="project-card__description" data-i18n="p1ShortDesc">
+                An online multiplayer first-person shooter game that I own and actively develop, focused on building core online FPS systems and gameplay.
+              </p>
+
+              <!-- HINT: Add or remove <span class="tech-badge"> items for the technologies used. -->
+              <div class="project-card__tech">
+                <span class="tech-badge">Unity</span>
+                <span class="tech-badge">C#</span>
+                <span class="tech-badge">Multiplayer FPS</span>
+              </div>
+
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--primary btn--sm js-open-project-modal">
+                  <span data-i18n="btnViewDetails">View Details</span>
+                </button>
+
+                <!-- HINT: Add your GitHub repository URL in href="". Leave href="" empty to automatically hide this button. -->
+                <a
+                  href=""
+                  class="btn btn--ghost btn--sm project-card__ext-link"
+                  data-link-type="github"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="btnGithub">GitHub</span>
+                </a>
+
+                <!-- HINT: Live project URL on itch.io. -->
+                <a
+                  href="https://mahmoudma1231.itch.io/saqr-fps"
+                  class="btn btn--ghost btn--sm project-card__ext-link"
+                  data-link-type="demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="btnLiveDemo">Live Demo</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- HINT: MODAL DETAILS DATA — Edit full description, status, features, and optional gallery images below. -->
+            <div class="project-card__details" hidden>
+              <span class="js-modal-status" data-i18n="p1Status">In Active Development</span>
+              <div class="js-modal-full-desc" data-i18n="p1FullDesc">
+                SAQR FPS is an online multiplayer first-person shooter game that I own and develop. My work focuses on engineering the core game systems and multiplayer gameplay flow to deliver a cohesive online FPS experience. The project is currently under active development.
+              </div>
+              <ul class="js-modal-features">
+                <li data-i18n="p1Feat1">Online multiplayer first-person shooter foundation</li>
+                <li data-i18n="p1Feat2">Core FPS gameplay systems and player mechanics</li>
+                <li data-i18n="p1Feat3">Owned and developed independently using Unity and C#</li>
+              </ul>
+              <!-- HINT: Add real gameplay <img> screenshots inside .js-modal-gallery when ready. Empty hides gallery automatically. -->
+              <div class="js-modal-gallery"></div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2 (CRYSTAL SLIM — UNITY GAMES) -->
+          <!-- HINT: To add a new project, copy this entire Project Card and paste it after the previous card. -->
+          <article class="project-card glass-card reveal" data-category="unity">
+            <div class="project-card__media project-card__media--emblem">
+              <span class="project-card__category" data-i18n="p5Cat">Unity Games</span>
+              <img
+                src="assets/images/projects/CRYSTAL_SLIM.png"
+                alt="Crystal Slim — Color Crystal Matching Game Logo"
+                class="project-card__img"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title" data-i18n="p5Title">Crystal Slim</h3>
+              <p class="project-card__description" data-i18n="p5ShortDesc">
+                A completed color-matching crystal puzzle game. Currently paused and open for an investor or buyer to acquire and continue its development.
+              </p>
+              <div class="project-card__tech">
+                <span class="tech-badge">Unity</span>
+                <span class="tech-badge">C#</span>
+                <span class="tech-badge">Puzzle / Match</span>
+              </div>
+
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--primary btn--sm js-open-project-modal">
+                  <span data-i18n="btnViewDetails">View Details</span>
+                </button>
+                <a href="" class="btn btn--ghost btn--sm project-card__ext-link" data-link-type="github" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="btnGithub">GitHub</span>
+                </a>
+                <a href="" class="btn btn--ghost btn--sm project-card__ext-link" data-link-type="demo" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="btnLiveDemo">Live Demo</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-card__details" hidden>
+              <span class="js-modal-status" data-i18n="p5Status">Completed Core Build • Seeking Investor / Buyer</span>
+              <div class="js-modal-full-desc" data-i18n="p5FullDesc">
+                Crystal Slim is a color-based crystal matching game developed with Unity. While the core game is completed, development is currently paused, and the project is available for an investor or buyer interested in acquiring it and continuing future expansion.
+              </div>
+              <ul class="js-modal-features">
+                <li data-i18n="p5Feat1">Color-based crystal matching gameplay mechanics</li>
+                <li data-i18n="p5Feat2">Completed playable game build ready for review</li>
+                <li data-i18n="p5Feat3">Paused project — available for acquisition or investment to continue development</li>
+              </ul>
+              <div class="js-modal-gallery"></div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3 (HEKAYA STORIES — WEB DEVELOPMENT) -->
+          <!-- HINT: To add a new project, copy this entire Project Card and paste it after the previous card. -->
+          <article class="project-card glass-card reveal" data-category="web">
+            <div class="project-card__media project-card__media--light-logo">
+              <span class="project-card__category" data-i18n="p2Cat">Web Development</span>
+              <img
+                src="assets/images/projects/Hekayastories.png"
+                alt="Hekaya Stories — Stories Reading Website Cover"
+                class="project-card__img"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title" data-i18n="p2Title">Hekaya Stories</h3>
+              <p class="project-card__description" data-i18n="p2ShortDesc">
+                A dedicated stories reading website featuring a curated collection of stories, built with a clean layout ready for future expansion.
+              </p>
+              <div class="project-card__tech">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+              </div>
+
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--primary btn--sm js-open-project-modal">
+                  <span data-i18n="btnViewDetails">View Details</span>
+                </button>
+                <a href="" class="btn btn--ghost btn--sm project-card__ext-link" data-link-type="github" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="btnGithub">GitHub</span>
+                </a>
+                <a href="https://m3dtech.github.io/HekayaStories/" class="btn btn--ghost btn--sm project-card__ext-link" data-link-type="demo" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="btnLiveDemo">Live Demo</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-card__details" hidden>
+              <span class="js-modal-status" data-i18n="p2Status">Live • Expandable Content</span>
+              <div class="js-modal-full-desc" data-i18n="p2FullDesc">
+                Hekaya Stories is a web project designed for comfortable story reading. It currently includes a curated selection of stories and is structured cleanly so additional stories can be added over time.
+              </div>
+              <ul class="js-modal-features">
+                <li data-i18n="p2Feat1">Clean, distraction-free reading layout</li>
+                <li data-i18n="p2Feat2">Curated starter selection of readable stories</li>
+                <li data-i18n="p2Feat3">Structured for easy future story additions</li>
+              </ul>
+              <div class="js-modal-gallery"></div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3 (WEDDING INVITES — WEB DEVELOPMENT) -->
+          <!-- HINT: Copy this entire <article> card to add a new project. -->
+          <article class="project-card glass-card reveal" data-category="web">
+            <div class="project-card__media">
+              <span class="project-card__category" data-i18n="p3Cat">Web Development</span>
+              <img
+                src="assets/images/projects/wedding-invites.jpg"
+                alt="Wedding Invites — Custom Digital Invitation Website Showcase"
+                class="project-card__img"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title" data-i18n="p3Title">Wedding Invites</h3>
+              <p class="project-card__description" data-i18n="p3ShortDesc">
+                A custom digital wedding invitation showcase highlighting my ability to design and build personalized invitation websites for various occasions.
+              </p>
+              <div class="project-card__tech">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">UI Design</span>
+              </div>
+
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--primary btn--sm js-open-project-modal">
+                  <span data-i18n="btnViewDetails">View Details</span>
+                </button>
+                <a href="" class="btn btn--ghost btn--sm project-card__ext-link" data-link-type="github" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="btnGithub">GitHub</span>
+                </a>
+                <a href="https://m3dtech.github.io/weddingInvites/" class="btn btn--ghost btn--sm project-card__ext-link" data-link-type="demo" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="btnLiveDemo">Live Demo</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-card__details" hidden>
+              <span class="js-modal-status" data-i18n="p3Status">Live Showcase</span>
+              <div class="js-modal-full-desc" data-i18n="p3FullDesc">
+                Wedding Invites demonstrates my ability to design and develop elegant, personalized digital invitation websites tailored to different styles and events, offering clients a modern alternative to traditional invitations.
+              </div>
+              <ul class="js-modal-features">
+                <li data-i18n="p3Feat1">Custom-crafted digital invitation design and layout</li>
+                <li data-i18n="p3Feat2">Adaptable visual presentation for different styles and occasions</li>
+                <li data-i18n="p3Feat3">Responsive experience across mobile and desktop screens</li>
+              </ul>
+              <div class="js-modal-gallery"></div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4 (WEBSITE ME — WEB DEVELOPMENT) -->
+          <!-- HINT: Copy this entire <article> card to add a new project. -->
+          <article class="project-card glass-card reveal" data-category="web">
+            <div class="project-card__media">
+              <span class="project-card__category" data-i18n="p4Cat">Web Development</span>
+              <img
+                src="assets/images/projects/website-me.jpg"
+                alt="Website ME — Digital Business Card Website Cover"
+                class="project-card__img"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title" data-i18n="p4Title">Website ME</h3>
+              <p class="project-card__description" data-i18n="p4ShortDesc">
+                A clean digital business card website presenting essential personal information in a minimal layout inspired by a two-sided card.
+              </p>
+              <div class="project-card__tech">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+              </div>
+
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--primary btn--sm js-open-project-modal">
+                  <span data-i18n="btnViewDetails">View Details</span>
+                </button>
+                <a href="" class="btn btn--ghost btn--sm project-card__ext-link" data-link-type="github" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="btnGithub">GitHub</span>
+                </a>
+                <a href="https://m3dtech.github.io/websiteME/" class="btn btn--ghost btn--sm project-card__ext-link" data-link-type="demo" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="btnLiveDemo">Live Demo</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-card__details" hidden>
+              <span class="js-modal-status" data-i18n="p4Status">Live</span>
+              <div class="js-modal-full-desc" data-i18n="p4FullDesc">
+                Website ME is a lightweight personal digital business card website designed around a front-and-back card concept, presenting core identity and contact details in a clear, minimal format.
+              </div>
+              <ul class="js-modal-features">
+                <li data-i18n="p4Feat1">Minimal layout inspired by a front-and-back business card</li>
+                <li data-i18n="p4Feat2">Fast, lightweight static web structure</li>
+                <li data-i18n="p4Feat3">Clear presentation of essential personal details</li>
+              </ul>
+              <div class="js-modal-gallery"></div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty State (Shown dynamically if a filter has 0 matching cards) -->
+        <div class="projects__empty glass-card" id="projects-empty" hidden>
+          <p data-i18n="projectsEmpty">No projects are currently published in this category yet. New work will appear here as it becomes ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACHIEVEMENTS SECTION (REUSABLE ACHIEVEMENT CARDS — HONEST READY STATE)
+         ==================================================================== -->
+    <section class="achievements section" id="achievements" aria-labelledby="achievements-heading">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow">
+            <span class="section-eyebrow__dot" aria-hidden="true"></span>
+            <span data-i18n="achievementsEyebrow">Milestones &amp; Growth</span>
+          </span>
+          <h2 class="section-title" id="achievements-heading" data-i18n="achievementsHeading">Achievements</h2>
+          <p class="section-subtitle" data-i18n="achievementsSubtitle">
+            Verified milestones and completed releases will be shared here as projects reach formal publication.
+          </p>
+        </div>
+
+        <!-- Honest Status Banner (Shown until confirmed achievements are added below) -->
+        <div class="achievements__status glass-card reveal">
+          <div class="achievements__status-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+          </div>
+          <div class="achievements__status-body">
+            <h3 class="achievements__status-title" data-i18n="achievementsStatusTitle">Focused on Active Development &amp; Final-Year Studies</h3>
+            <p class="achievements__status-desc" data-i18n="achievementsStatusDesc">
+              I currently prioritize hands-on project building—including SAQR FPS and freelance web work—alongside completing my final year in Information Systems. Verified milestones and releases will be documented in this section as they are achieved.
+            </p>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             HINT: HOW TO ADD A NEW ACHIEVEMENT CARD
+             1. Uncomment or copy the <article class="achievement-card ..."> template below.
+             2. Paste it inside #achievements-grid.
+             3. Update the Image src, Date (or leave empty to hide), Title,
+                Short Description, and optional Details note.
+             4. Remove or hide .achievements__status above once you add real cards.
+             The responsive grid adapts automatically with zero CSS changes!
+
+             <div class="achievements__grid" id="achievements-grid">
+               <article class="achievement-card glass-card reveal">
+                 <div class="achievement-card__media">
+                   <img src="assets/images/achievements/achievement-placeholder.svg" alt="Achievement Cover" loading="lazy" />
+                 </div>
+                 <div class="achievement-card__body">
+                   <span class="achievement-card__date">2026</span>
+                   <h3 class="achievement-card__title">Verified Achievement Title</h3>
+                   <p class="achievement-card__description">Short verified description of the milestone.</p>
+                   <p class="achievement-card__details"></p>
+                 </div>
+               </article>
+             </div>
+             ================================================================ -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT & SOCIAL MEDIA SECTION
+         NOTE: Direct verified links only (No Contact Form per requirements).
+         HINT: Empty or "#" links are hidden automatically if added later.
+         ==================================================================== -->
+    <section class="contact section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow">
+            <span class="section-eyebrow__dot" aria-hidden="true"></span>
+            <span data-i18n="contactEyebrow">Connect Directly</span>
+          </span>
+          <h2 class="section-title" id="contact-heading" data-i18n="contactHeading">Contact &amp; Social Media</h2>
+          <p class="section-subtitle" data-i18n="contactSubtitle">
+            Available for freelance projects, collaborations, and developer opportunities through the direct channels below.
+          </p>
+        </div>
+
+        <div class="contact__grid">
+          <!-- GitHub -->
+          <a href="https://github.com/m3dtech" class="social-card glass-card reveal" data-platform="GitHub" target="_blank" rel="noopener noreferrer" aria-label="GitHub — m3dtech">
+            <div class="social-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+            </div>
+            <div class="social-card__info">
+              <strong class="social-card__name" data-i18n="contactGithubName">GitHub</strong>
+              <span class="social-card__handle" dir="ltr">github.com/m3dtech</span>
+            </div>
+            <span class="social-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/mahmoudma1231?utm_source=qr&avpt=OXUzd3VxdnhhNTk2" class="social-card glass-card reveal" data-platform="Instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @mahmoudma1231">
+            <div class="social-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <div class="social-card__info">
+              <strong class="social-card__name" data-i18n="contactInstagramName">Instagram</strong>
+              <span class="social-card__handle" dir="ltr">@mahmoudma1231</span>
+            </div>
+            <span class="social-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- Telegram -->
+          <a href="https://t.me/mahmoudma1231" class="social-card glass-card reveal" data-platform="Telegram" target="_blank" rel="noopener noreferrer" aria-label="Telegram — @mahmoudma1231">
+            <div class="social-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path>
+              </svg>
+            </div>
+            <div class="social-card__info">
+              <strong class="social-card__name" data-i18n="contactTelegramName">Telegram</strong>
+              <span class="social-card__handle" dir="ltr">@mahmoudma1231</span>
+            </div>
+            <span class="social-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:mahmoudwork1231@gmail.com" class="social-card glass-card reveal" data-platform="Email" aria-label="Email — mahmoudwork1231@gmail.com">
+            <div class="social-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+            <div class="social-card__info">
+              <strong class="social-card__name" data-i18n="contactEmailName">Email</strong>
+              <span class="social-card__handle" dir="ltr">mahmoudwork1231@gmail.com</span>
+            </div>
+            <span class="social-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/201090619959" class="social-card glass-card reveal" data-platform="WhatsApp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp — +20 109 061 9959">
+            <div class="social-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.29-5.05-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.31 1.7 2.12 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.69-.17 1.37z"></path>
+              </svg>
+            </div>
+            <div class="social-card__info">
+              <strong class="social-card__name" data-i18n="contactWhatsappName">WhatsApp</strong>
+              <span class="social-card__handle" dir="ltr" data-i18n="contactWhatsappHandle">+20 109 061 9959</span>
+            </div>
+            <span class="social-card__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="dm-logo" aria-label="DEVELOPER MAHMOUD Back to Top">
+          <span class="dm-logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M5 10h9.5c5.8 0 9.8 4.2 9.8 14s-4 14-9.8 14H5V10zm5 4.8v18.4h4.2c3.2 0 5-2.6 5-9.2s-1.8-9.2-5-9.2H10z" fill="#ffffff"/>
+              <path d="M25.5 38V10h5.4l4.5 12.2L39.9 10H45v28h-4.7V20.5l-3.8 10.2h-2.5l-3.8-10.2V38h-4.7z" fill="#c084fc"/>
+            </svg>
+          </span>
+          <span class="dm-logo__text">
+            <span class="dm-logo__brand">DEVELOPER MAHMOUD</span>
+            <span class="dm-logo__sub" data-i18n="footerSub">SOFTWARE &amp; GAME DEV</span>
+          </span>
+        </a>
+        <p class="footer__tagline" data-i18n="footerTagline">
+          Always striving to learn, improve, and grow—your support means a lot, and I'm always happy to help beginners starting their coding journey.
+        </p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer Navigation">
+        <h3 class="footer__heading" data-i18n="footerQuickLinks">Quick Links</h3>
+        <ul class="footer__links">
+          <li><a href="#home" data-i18n="navHome">Home</a></li>
+          <li><a href="#about" data-i18n="navAbout">About</a></li>
+          <li><a href="#skills" data-i18n="navSkills">Skills</a></li>
+          <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+          <li><a href="#achievements" data-i18n="navAchievements">Achievements</a></li>
+          <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__social-wrap">
+        <h3 class="footer__heading" data-i18n="footerSocials">Social Links</h3>
+        <div class="footer__socials">
+          <a href="https://github.com/m3dtech" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/mahmoudma1231?utm_source=qr&avpt=OXUzd3VxdnhhNTk2" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="https://t.me/mahmoudma1231" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path>
+            </svg>
+          </a>
+          <a href="mailto:mahmoudwork1231@gmail.com" class="footer__social-link" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </a>
+          <a href="https://wa.me/201090619959" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.29-5.05-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.31 1.7 2.12 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.69-.17 1.37z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p class="footer__copyright">
+        &copy; <span id="current-year">2026</span> <span data-i18n="footerRights">DEVELOPER MAHMOUD. All rights reserved.</span>
+      </p>
+      <a href="#home" class="footer__top-btn">
+        <span data-i18n="footerBackTop">Back To Top</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 15l-6-6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Floating Back To Top Button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Scroll back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- ======================================================================
+       PROJECT DETAILS MODAL
+       Populated dynamically from whichever Project Card is clicked.
+       ====================================================================== -->
+  <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" aria-hidden="true">
+    <div class="project-modal__backdrop" id="project-modal-backdrop"></div>
+    <div class="project-modal__dialog glass-card" role="document">
+      <button type="button" class="project-modal__close" id="project-modal-close" aria-label="Close project details modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="project-modal__scroll">
+        <div class="project-modal__cover">
+          <img src="" alt="" id="modal-cover-img" />
+          <div class="project-modal__badges">
+            <span class="project-modal__category" id="modal-category"></span>
+            <span class="project-modal__status" id="modal-status" hidden></span>
+          </div>
+        </div>
+
+        <div class="project-modal__content">
+          <h2 class="project-modal__title" id="modal-project-title"></h2>
+          <p class="project-modal__description" id="modal-full-desc"></p>
+
+          <div class="project-modal__section" id="modal-features-section">
+            <h3 class="project-modal__section-title" data-i18n="modalFeaturesTitle">Project Highlights</h3>
+            <ul class="project-modal__features" id="modal-features-list"></ul>
+          </div>
+
+          <div class="project-modal__section" id="modal-tech-section">
+            <h3 class="project-modal__section-title" data-i18n="modalTechTitle">Technologies Used</h3>
+            <div class="project-modal__tech" id="modal-tech-list"></div>
+          </div>
+
+          <div class="project-modal__section" id="modal-gallery-section">
+            <h3 class="project-modal__section-title" data-i18n="modalGalleryTitle">Project Gallery</h3>
+            <div class="project-modal__gallery" id="modal-gallery-grid"></div>
+          </div>
+
+          <div class="project-modal__actions" id="modal-actions">
+            <a
+              href="#"
+              class="btn btn--primary"
+              id="modal-demo-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-i18n="modalDemoBtn">Open Live Project</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="btn btn--secondary"
+              id="modal-github-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-i18n="modalGithubBtn">GitHub Repository</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Container -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- === Modular JavaScript Files === -->
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

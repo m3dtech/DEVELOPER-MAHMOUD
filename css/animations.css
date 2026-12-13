@@ -1,0 +1,142 @@
+/* ==========================================================================
+   ANIMATIONS, REVEALS, FLOATING ELEMENTS & REDUCED MOTION
+   ========================================================================== */
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.6;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinSlowReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateZ(48px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(48px) translateY(-10px);
+  }
+}
+
+@keyframes scrollWheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes heroRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes miniCubeSpin {
+  0% {
+    transform: rotateX(18deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(378deg) rotateY(360deg);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+.float-delayed {
+  animation: floatSlow 5.8s ease-in-out 1.2s infinite;
+}
+
+/* Immediate non-blocking Hero text reveal */
+.reveal-hero {
+  animation: heroRevealUp 700ms var(--ease-out-expo) both;
+}
+
+.reveal-hero:nth-child(1) { animation-delay: 40ms; }
+.reveal-hero:nth-child(2) { animation-delay: 100ms; }
+.reveal-hero:nth-child(3) { animation-delay: 160ms; }
+.reveal-hero:nth-child(4) { animation-delay: 220ms; }
+.reveal-hero:nth-child(5) { animation-delay: 280ms; }
+.reveal-hero:nth-child(6) { animation-delay: 340ms; }
+.reveal-hero:nth-child(7) { animation-delay: 400ms; }
+
+/* Scroll Reveal (Progressive enhancement via .js-ready on <html>) */
+html.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 650ms var(--ease-out-expo),
+    transform 650ms var(--ease-out-expo);
+}
+
+html.js-ready .reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3D Tilt transition smoothing */
+.tilt-card {
+  will-change: transform;
+  transition: transform 280ms var(--ease-out-expo);
+}
+
+/* === Accessibility: Respect prefers-reduced-motion === */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html.js-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .custom-cursor,
+  .bg-canvas {
+    display: none !important;
+  }
+}

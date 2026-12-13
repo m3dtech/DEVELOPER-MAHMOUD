@@ -1,0 +1,143 @@
+/* ==========================================================================
+   DESIGN SYSTEM VARIABLES — DEVELOPER MAHMOUD
+   HINT: Edit these CSS variables to change the entire website's colors,
+   spacing, typography scale, border radii, and neon glow shadows in one place.
+   ========================================================================== */
+
+:root {
+  /* === Core Brand & Accent Colors (Neon Purple Palette) === */
+  /* HINT: Change these hex values to re-theme the neon accent across the site. */
+  --color-accent-primary: #a855f7;
+  --color-accent-secondary: #c084fc;
+  --color-accent-deep: #7e22ce;
+  --color-accent-vivid: #9333ea;
+  --color-accent-soft: #e9d5ff;
+
+  /* === Dark Mode Surfaces & Text (Default Theme) === */
+  --color-bg-primary: #06060b;
+  --color-bg-secondary: #0c0a16;
+  --color-bg-elevated: #120f22;
+  --color-surface-glass: rgba(16, 12, 30, 0.62);
+  --color-surface-glass-strong: rgba(14, 10, 26, 0.85);
+  --color-surface-card-hover: rgba(26, 18, 48, 0.78);
+
+  --color-text-primary: #f8f7ff;
+  --color-text-secondary: #c4bfd9;
+  --color-text-muted: #8f89aa;
+  --color-text-on-accent: #ffffff;
+
+  /* === Borders & Dividers === */
+  --color-border-subtle: rgba(168, 85, 247, 0.18);
+  --color-border-hover: rgba(192, 132, 252, 0.55);
+  --color-border-glass: rgba(255, 255, 255, 0.08);
+
+  /* === Shadows & Neon Glows === */
+  --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 24px 60px rgba(8, 4, 20, 0.75), 0 0 30px rgba(168, 85, 247, 0.22);
+  --shadow-neon-sm: 0 0 14px rgba(168, 85, 247, 0.35);
+  --shadow-neon-md: 0 0 28px rgba(168, 85, 247, 0.45);
+  --shadow-neon-lg: 0 0 55px rgba(147, 51, 234, 0.5);
+  --shadow-modal: 0 32px 90px rgba(0, 0, 0, 0.8), 0 0 50px rgba(168, 85, 247, 0.22);
+
+  /* === Gradients === */
+  --gradient-accent: linear-gradient(135deg, #c084fc 0%, #9333ea 52%, #6b21a8 100%);
+  --gradient-text: linear-gradient(135deg, #ffffff 0%, #e9d5ff 45%, #a855f7 100%);
+  --gradient-surface: linear-gradient(160deg, rgba(24, 17, 44, 0.72) 0%, rgba(10, 8, 18, 0.82) 100%);
+
+  /* === Typography (Syne + Space Grotesk EN | IBM Plex Sans Arabic AR) === */
+  /* HINT: You can swap font families or place local font files in assets/fonts/. */
+  --font-display: 'Syne', 'Space Grotesk', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Space Grotesk', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* Fluid Font Scale */
+  --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --fs-sm: clamp(0.84rem, 0.8rem + 0.2vw, 0.9375rem);
+  --fs-base: clamp(0.95rem, 0.91rem + 0.22vw, 1.05rem);
+  --fs-md: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+  --fs-lg: clamp(1.25rem, 1.12rem + 0.6vw, 1.55rem);
+  --fs-xl: clamp(1.5rem, 1.25rem + 1.1vw, 2.05rem);
+  --fs-2xl: clamp(1.75rem, 1.38rem + 1.55vw, 2.55rem);
+  --fs-hero: clamp(2.15rem, 1.6rem + 2.35vw, 3.45rem);
+
+  /* === Spacing Scale === */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* === Layout & Containers === */
+  --container-max: 1240px;
+  --container-padding: clamp(1.1rem, 3vw, 2.25rem);
+  --navbar-height: 78px;
+
+  /* === Border Radius === */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* === Transitions & Motion === */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 180ms var(--ease-standard);
+  --transition-base: 300ms var(--ease-out-expo);
+  --transition-slow: 550ms var(--ease-out-expo);
+
+  /* === Z-Index Layers === */
+  --z-bg: -1;
+  --z-base: 1;
+  --z-floating: 20;
+  --z-navbar: 100;
+  --z-progress: 110;
+  --z-drawer: 120;
+  --z-modal: 200;
+  --z-toast: 250;
+  --z-cursor: 300;
+}
+
+/* Arabic RTL Font Priority */
+[dir="rtl"] {
+  --font-display: 'IBM Plex Sans Arabic', 'Cairo', 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Cairo', 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ==========================================================================
+   LIGHT THEME OVERRIDES
+   Activated dynamically by js/theme.js via [data-theme="light"] on <html>
+   ========================================================================== */
+[data-theme="light"] {
+  --color-bg-primary: #f6f4fc;
+  --color-bg-secondary: #ece7fa;
+  --color-bg-elevated: #ffffff;
+  --color-surface-glass: rgba(255, 255, 255, 0.76);
+  --color-surface-glass-strong: rgba(255, 255, 255, 0.94);
+  --color-surface-card-hover: rgba(255, 255, 255, 0.96);
+
+  --color-text-primary: #140e24;
+  --color-text-secondary: #433a5e;
+  --color-text-muted: #6e648c;
+
+  --color-accent-primary: #7e22ce;
+  --color-accent-secondary: #9333ea;
+  --color-accent-soft: #581c87;
+
+  --color-border-subtle: rgba(126, 34, 206, 0.16);
+  --color-border-hover: rgba(126, 34, 206, 0.48);
+  --color-border-glass: rgba(126, 34, 206, 0.12);
+
+  --shadow-card: 0 14px 36px rgba(45, 20, 90, 0.08);
+  --shadow-card-hover: 0 22px 48px rgba(88, 28, 135, 0.15), 0 0 24px rgba(147, 51, 234, 0.14);
+  --shadow-neon-sm: 0 4px 14px rgba(126, 34, 206, 0.25);
+  --shadow-neon-md: 0 8px 26px rgba(126, 34, 206, 0.3);
+  --shadow-modal: 0 28px 80px rgba(20, 14, 36, 0.25);
+
+  --gradient-text: linear-gradient(135deg, #1a1033 0%, #581c87 55%, #9333ea 100%);
+  --gradient-surface: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(243, 238, 255, 0.85) 100%);
+}
